@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Golden Crust Bakery - Multi-Page Storefront</title>
+  <style>
+    /* Internal CSS - Academic / Assignment Submission */
+    :root {
+      --bg-cream: #faf7f2;
+      --card-bg: #ffffff;
+      --primary: #944b20;
+      --primary-hover: #793a15;
+      --primary-light: #f5e8dd;
+      --accent: #d97736;
+      --accent-light: #fef5ee;
+      --text-main: #271f1a;
+      --text-muted: #726257;
+      --border-color: #ebdcd1;
+      --badge-bg: #f4e7dc;
+      --success: #25d366;
+      --success-dark: #1ea852;
+      --danger: #d32f2f;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 16px;
+      width: 100%;
+    }
+
+    /* Top Promo Bar */
+    .promo-bar {
+      background: var(--primary);
+      color: #fff;
+      text-align: center;
+      font-size: 0.85rem;
+      padding: 8px 16px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+    .promo-bar span.code-tag {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 2px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: monospace;
+    }
+
+    /* Navigation Bar */
+    header.site-header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    .brand-logo svg {
+      width: 28px;
+      height: 28px;
+      fill: var(--primary);
+    }
+
+    .brand-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      list-style: none;
+    }
+
+    .nav-link {
+      background: none;
+      border: none;
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      padding: 6px 4px;
+      position: relative;
+      transition: color 0.15s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--primary);
+    }
+
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--primary);
+      border-radius: 2px;
+    }
+
+    .cart-btn-link {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--badge-bg);
+      padding: 6px 14px;
+      border-radius: 20px;
+      color: var(--primary) !important;
+      font-weight: 700 !important;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .cart-btn-link:hover {
+      background: #ebd8c8;
+    }
+
+    .badge-count {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 2px 7px;
+      border-radius: 10px;
+    }
+
+    .btn-nav-order {
+      background: var(--primary);
+      color: #fff !important;
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: background 0.15s ease;
+    }
+
+    .btn-nav-order:hover {
+      background: var(--primary-hover);
+    }
+
+    /* Page Views Switcher */
+    .page-view {
+      display: none;
+      padding-bottom: 60px;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #f7efe6 0%, #faeee2 100%);
+      border-bottom: 1px solid var(--border-color);
+      padding: 50px 0 42px;
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+      letter-spacing: -0.7px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      max-width: 620px;
+      margin: 0 auto 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      padding: 11px 22px;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      padding: 11px 22px;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #fdfaf7;
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Section Headers */
+    .section-header {
+      margin-top: 28px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .section-header h2 {
+      font-size: 1.75rem;
+      color: var(--text-main);
+      letter-spacing: -0.4px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Category Filter Tabs */
+    .filter-tabs {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      padding: 8px 18px;
+      border-radius: 24px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Product Grid & Cards */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .item-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+    }
+
+    .item-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .item-img-wrap {
+      width: 100%;
+      height: 180px;
+      overflow: hidden;
+      position: relative;
+      background: #f0eae4;
+    }
+
+    .item-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .item-card:hover .item-img-wrap img {
+      transform: scale(1.06);
+    }
+
+    .item-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: rgba(255, 255, 255, 0.95);
+      padding: 3px 9px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    .badge-sale {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .badge-special {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .item-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .item-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      flex-grow: 1;
+      line-height: 1.45;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid #f6eee8;
+    }
+
+    .price-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .item-price {
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--text-main);
+    }
+
+    .original-price {
+      font-size: 0.9rem;
+      color: #a4948a;
+      text-decoration: line-through;
+    }
+
+    .btn-add {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-add:hover {
+      background: var(--primary-hover);
+    }
+
+    /* Promotions Cards */
+    .promos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+
+    .promo-card {
+      background: linear-gradient(135deg, #ffffff 0%, #fdf8f4 100%);
+      border: 2px dashed var(--accent);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .promo-card h3 {
+      font-size: 1.25rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .promo-card p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-bottom: 16px;
+    }
+
+    .promo-code-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-light);
+      border: 1px solid var(--accent);
+      color: var(--primary);
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-family: monospace;
+      font-size: 0.95rem;
+      cursor: pointer;
+      width: fit-content;
+    }
+
+    .promo-code-badge:hover {
+      background: #fae6d6;
+    }
+
+    /* Cart Page Layout */
+    .cart-page-layout {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 32px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .cart-page-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cart-table-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cart-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border-color);
+      gap: 16px;
+    }
+
+    .cart-item-row:last-child {
+      border-bottom: none;
+    }
+
+    .cart-item-info {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-grow: 1;
+    }
+
+    .cart-item-img {
+      width: 60px;
+      height: 60px;
+      border-radius: var(--radius-sm);
+      object-fit: cover;
+      background: #eee;
+    }
+
+    .cart-item-details h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .cart-item-details .unit-price {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .quantity-controls {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .qty-btn {
+      background: #fdfaf7;
+      border: none;
+      width: 32px;
+      height: 32px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-main);
+      transition: background 0.1s ease;
+    }
+
+    .qty-btn:hover {
+      background: #f1e4d8;
+    }
+
+    .qty-display {
+      width: 36px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .item-subtotal {
+      font-weight: 800;
+      font-size: 1.05rem;
+      min-width: 70px;
+      text-align: right;
+    }
+
+    .btn-remove {
+      background: none;
+      border: none;
+      color: #b0a095;
+      font-size: 1.3rem;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    .btn-remove:hover {
+      color: var(--danger);
+    }
+
+    /* Summary Card */
+    .summary-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 80px;
+    }
+
+    .summary-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .summary-line.discount {
+      color: #2e7d32;
+      font-weight: 600;
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 1.3rem;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 2px solid var(--border-color);
+      color: var(--text-main);
+    }
+
+    .promo-form {
+      margin: 18px 0;
+      display: flex;
+      gap: 8px;
+    }
+
+    .promo-input {
+      flex-grow: 1;
+      padding: 9px 12px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+    }
+
+    .btn-apply {
+      background: var(--text-main);
+      color: #fff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-checkout {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 13px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      text-align: center;
+      display: block;
+      margin-top: 18px;
+      transition: background 0.15s ease;
+    }
+
+    .btn-checkout:hover {
+      background: var(--primary-hover);
+    }
+
+    /* Order / Checkout Page Layout */
+    .order-page-layout {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 32px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .order-page-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .order-form-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .fulfillment-toggle {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .fulfillment-btn {
+      flex: 1;
+      padding: 12px;
+      border: 2px solid var(--border-color);
+      background: #ffffff;
+      border-radius: var(--radius-sm);
+      text-align: center;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      transition: all 0.15s ease;
+    }
+
+    .fulfillment-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      background: #fff;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .btn-whatsapp {
+      width: 100%;
+      background: var(--success);
+      color: #fff;
+      border: none;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+      transition: background 0.15s ease;
+    }
+
+    .btn-whatsapp:hover {
+      background: var(--success-dark);
+    }
+
+    /* Floating Toast */
+    .toast-notice {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #271f1a;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 9999;
+    }
+
+    .toast-notice.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Footer */
+    footer.site-footer {
+      margin-top: auto;
+      background: #ffffff;
+      border-top: 1px solid var(--border-color);
+      padding: 36px 0 20px;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 768px) {
+      .footer-content {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .footer-brand h3 {
+      color: var(--primary);
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    .footer-brand p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-col h4 {
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 6px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    /* Team Members (Assignment Group) */
+    .btn-nav-team {
+      display: flex; align-items: center; gap: 6px;
+      background: var(--accent); color: #fff !important;
+      padding: 8px 16px; border-radius: 20px; border: 2px solid var(--accent);
+      cursor: pointer; font-weight: 700; font-size: 0.9rem;
+      box-shadow: 0 0 0 0 rgba(217,119,54,0.6);
+      animation: teamPulse 2.2s ease-out infinite;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .btn-nav-team:hover { background: #c4652a; transform: translateY(-1px); }
+    .btn-nav-team.active { background: var(--primary); border-color: var(--primary); animation: none; }
+    @keyframes teamPulse {
+      0% { box-shadow: 0 0 0 0 rgba(217,119,54,0.55); }
+      70% { box-shadow: 0 0 0 10px rgba(217,119,54,0); }
+      100% { box-shadow: 0 0 0 0 rgba(217,119,54,0); }
+    }
+    .team-hero { text-align: center; padding: 44px 0 28px; }
+    .team-hero .team-tag {
+      display: inline-block; background: var(--accent-light); color: var(--accent);
+      font-weight: 700; font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase;
+      padding: 4px 12px; border-radius: 20px; margin-bottom: 12px;
+    }
+    .team-hero h1 { font-size: 2rem; color: var(--primary); margin-bottom: 6px; }
+    .team-hero p { color: var(--text-muted); }
+    .team-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px; margin-top: 8px;
+    }
+    .team-card {
+      background: var(--card-bg); border: 1px solid var(--border-color);
+      border-radius: var(--radius-md); padding: 28px 18px; text-align: center;
+      box-shadow: var(--shadow-sm); transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .team-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .team-avatar {
+      width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 14px;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, var(--accent), var(--primary));
+      color: #fff; font-size: 1.6rem; font-weight: 800;
+      font-family: "Noto Sans Khmer", sans-serif;
+    }
+    .team-name {
+      font-family: "Noto Sans Khmer", -apple-system, "Segoe UI", sans-serif;
+      font-size: 1.1rem; font-weight: 700; color: var(--text-main); line-height: 1.7;
+    }
+    .team-role { color: var(--text-muted); font-size: 0.85rem; margin-top: 4px; }
+  </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;700;800&display=swap" />
+</head>
+<body>
+
+  <!-- Top Announcement Promo Bar -->
+  <div class="promo-bar">
+    🔥 <strong>Daily Promo:</strong> Use code <span class="code-tag" onclick="quickApplyPromo('CRUST15')">CRUST15</span> for 15% off orders over $20! Free local delivery over $35.
+  </div>
+
+  <!-- Main Navigation Header -->
+  <header class="site-header">
+    <div class="nav-container">
+      <div class="brand-logo" onclick="navigateTo('home')">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 3C7.03 3 3 7.03 3 12c0 1.95.63 3.75 1.7 5.22L3.5 20.5l3.28-1.2C8.25 20.37 10.05 21 12 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1.5 5.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm-3 5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm6 3a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/>
+        </svg>
+        <span class="brand-title">Golden Crust Bakery</span>
+      </div>
+
+      <nav>
+        <ul class="nav-links">
+          <li><button class="nav-link active" id="nav-home" onclick="navigateTo('home')">Home</button></li>
+          <li><button class="nav-link" id="nav-menu" onclick="navigateTo('menu')">Full Menu</button></li>
+          <li>
+            <button class="cart-btn-link" id="nav-cart" onclick="navigateTo('cart')">
+              <span>🛒 Basket</span>
+              <span class="badge-count" id="header-badge-count">0</span>
+            </button>
+          </li>
+          <li><button class="btn-nav-order" onclick="navigateTo('order')">Order Now</button></li>
+          <li><button class="btn-nav-team" id="nav-team" onclick="navigateTo('team')">👥 Team Members</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== 1. HOME VIEW ==================== -->
+  <section class="page-view active" id="view-home">
+    <div class="hero">
+      <div class="container">
+        <span class="hero-tag">Stone Milled & Wood Fired</span>
+        <h1>Handcrafted Loaves & Warm Morning Pastries</h1>
+        <p>Baked fresh daily using 24-hour slow wild fermentation, French Normandy butter, and organic local grains. Order ahead for easy daily pickup or local delivery.</p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="navigateTo('menu')">Explore Full Menu (12 items)</button>
+          <button class="btn-secondary" onclick="navigateTo('order')">Pre-Order Today</button>
+        </div>
+      </div>
+    </div>
+
+    <main class="container">
+      <!-- Special Promotions -->
+      <div class="section-header">
+        <div>
+          <h2>Today's Specials & Limited Promotions</h2>
+          <p>Save on fresh bundle deals and chef selections before they sell out.</p>
+        </div>
+        <button class="btn-secondary" style="padding: 6px 14px; font-size: 0.85rem;" onclick="navigateTo('menu')">View All Items &rarr;</button>
+      </div>
+
+      <div class="promos-grid">
+        <div class="promo-card">
+          <div>
+            <span class="item-badge badge-sale" style="position: static; margin-bottom: 8px; display: inline-block;">Save 15%</span>
+            <h3>Baker's Breakfast Combo</h3>
+            <p>Any fresh double-butter croissant, artisan baguette pair, plus Ethiopian cold brew.</p>
+          </div>
+          <div>
+            <div class="promo-code-badge" onclick="quickApplyPromo('CRUST15')">
+              Coupon: CRUST15 <span>(Click to Apply)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="promo-card">
+          <div>
+            <span class="item-badge badge-special" style="position: static; margin-bottom: 8px; display: inline-block;">Weekend Special</span>
+            <h3>Family Brunch Box</h3>
+            <p>1 Country Sourdough, 2 Almond Croissants, 2 Berry Tarts, and house whipped honey butter.</p>
+          </div>
+          <div>
+            <button class="btn-add" onclick="addItemToCart('Family Brunch Box', 22.00, 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80')">
+              + Add Bundle ($22.00)
+            </button>
+          </div>
+        </div>
+
+        <div class="promo-card">
+          <div>
+            <span class="item-badge" style="position: static; margin-bottom: 8px; display: inline-block; background: #e8f5e9; color: #2e7d32;">New Customer</span>
+            <h3>First Time Customer?</h3>
+            <p>Enjoy 10% off your entire basket on your first pre-order with our welcome coupon.</p>
+          </div>
+          <div>
+            <div class="promo-code-badge" onclick="quickApplyPromo('WELCOME10')">
+              Coupon: WELCOME10 <span>(Click to Apply)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Items -->
+      <div class="section-header">
+        <div>
+          <h2>Featured Bakery Favorites</h2>
+          <p>Our most celebrated daily bakes, straight from the morning bake.</p>
+        </div>
+      </div>
+
+      <div class="menu-grid" id="home-featured-grid">
+        <!-- Rendered by JS or default markup -->
+      </div>
+    </main>
+  </section>
+
+  <!-- ==================== 2. MENU VIEW ==================== -->
+  <section class="page-view" id="view-menu">
+    <div class="hero" style="padding: 36px 0 28px;">
+      <div class="container">
+        <h1>Our Fresh Daily Bakery Menu</h1>
+        <p>Naturally leavened breads, Viennoiserie pastries, sweet tarts, and specialty beverages.</p>
+        
+        <div class="filter-tabs" style="justify-content: center; margin-top: 18px;">
+          <button class="filter-btn active" onclick="filterMenuCategory('all', this)">All Items (12)</button>
+          <button class="filter-btn" onclick="filterMenuCategory('bread', this)">Artisan Breads</button>
+          <button class="filter-btn" onclick="filterMenuCategory('pastry', this)">Pastries & Croissants</button>
+          <button class="filter-btn" onclick="filterMenuCategory('treats', this)">Tarts & Cakes</button>
+          <button class="filter-btn" onclick="filterMenuCategory('beverage', this)">Coffee & Drinks</button>
+        </div>
+      </div>
+    </div>
+
+    <main class="container">
+      <div class="menu-grid" id="full-menu-grid">
+        <!-- Populated dynamically via JS catalog -->
+      </div>
+    </main>
+  </section>
+
+  <!-- ==================== 3. CART VIEW ==================== -->
+  <section class="page-view" id="view-cart">
+    <main class="container" style="padding-top: 32px;">
+      <div class="section-header">
+        <div>
+          <h1>Your Shopping Basket</h1>
+          <p>Review items, adjust quantities, and apply promotion coupons.</p>
+        </div>
+        <button class="btn-secondary" style="padding: 6px 14px; font-size: 0.85rem;" onclick="navigateTo('menu')">+ Add More Items</button>
+      </div>
+
+      <div class="cart-page-layout">
+        <!-- Items Container -->
+        <section class="cart-table-card">
+          <div id="cart-items-list">
+            <!-- Populated dynamically -->
+          </div>
+        </section>
+
+        <!-- Cart Summary Box -->
+        <aside class="summary-card" id="cart-summary-box">
+          <h2 class="summary-title">Basket Summary</h2>
+
+          <div class="summary-line">
+            <span>Subtotal</span>
+            <span id="cart-subtotal-val">$0.00</span>
+          </div>
+
+          <div class="summary-line discount" id="cart-discount-line" style="display: none;">
+            <span>Coupon Discount</span>
+            <span id="cart-discount-val">-$0.00</span>
+          </div>
+
+          <div class="summary-line">
+            <span>Estimated Pickup</span>
+            <span style="color: var(--success-dark); font-weight: 700;">FREE</span>
+          </div>
+
+          <div class="summary-total">
+            <span>Total</span>
+            <span id="cart-total-val">$0.00</span>
+          </div>
+
+          <form class="promo-form" onsubmit="submitPromoCode(event)">
+            <input type="text" id="promo-code-input" class="promo-input" placeholder="Promo code (e.g. CRUST15)" />
+            <button type="submit" class="btn-apply">Apply</button>
+          </form>
+
+          <button class="btn-checkout" onclick="navigateTo('order')">Proceed to Pre-Order &rarr;</button>
+
+          <p style="text-align: center; color: var(--text-muted); font-size: 0.8rem; margin-top: 14px;">
+            🔒 Ready for daily morning pickup or local delivery
+          </p>
+        </aside>
+      </div>
+    </main>
+  </section>
+
+  <!-- ==================== 4. ORDER / CHECKOUT VIEW ==================== -->
+  <section class="page-view" id="view-order">
+    <main class="container" style="padding-top: 32px;">
+      <div class="section-header">
+        <div>
+          <h1>Complete Your Pre-Order</h1>
+          <p>Select your pickup slot or delivery details to finalize your order.</p>
+        </div>
+        <button class="btn-secondary" style="padding: 6px 14px; font-size: 0.85rem;" onclick="navigateTo('cart')">&larr; Back to Basket</button>
+      </div>
+
+      <div class="order-page-layout">
+        <!-- Order Form Card -->
+        <section class="order-form-card">
+          <h2 style="font-size: 1.35rem; margin-bottom: 16px;">1. Choose Fulfillment</h2>
+          
+          <div class="fulfillment-toggle">
+            <button type="button" class="fulfillment-btn active" id="btn-fulfill-pickup" onclick="toggleFulfillment('pickup')">
+              🏪 In-Store Pickup (Free)
+            </button>
+            <button type="button" class="fulfillment-btn" id="btn-fulfill-delivery" onclick="toggleFulfillment('delivery')">
+              🚗 Local Delivery (+$4.50)
+            </button>
+          </div>
+
+          <h2 style="font-size: 1.35rem; margin-bottom: 16px; margin-top: 24px;">2. Customer & Schedule Information</h2>
+          
+          <form onsubmit="submitFinalOrder(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="order-cust-name">Full Name *</label>
+                <input type="text" id="order-cust-name" placeholder="e.g. Sarah Connor" required />
+              </div>
+              <div class="form-group">
+                <label for="order-cust-phone">WhatsApp / Phone *</label>
+                <input type="tel" id="order-cust-phone" placeholder="e.g. +1 555-0192" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="order-cust-email">Email (Optional Confirmation)</label>
+              <input type="email" id="order-cust-email" placeholder="sarah@example.com" />
+            </div>
+
+            <div class="form-group" id="delivery-address-row" style="display: none;">
+              <label for="order-cust-address">Delivery Address & Apartment *</label>
+              <input type="text" id="order-cust-address" placeholder="e.g. 742 Evergreen Terrace, Apt 3" />
+            </div>
+
+            <div class="form-group">
+              <label for="order-time-slot">Select Time Slot *</label>
+              <select id="order-time-slot" required>
+                <option value="Today Morning (8:00 AM - 10:00 AM)">Today Morning (8:00 AM - 10:00 AM)</option>
+                <option value="Today Midday (11:00 AM - 1:00 PM)">Today Midday (11:00 AM - 1:00 PM)</option>
+                <option value="Today Afternoon (2:00 PM - 4:00 PM)">Today Afternoon (2:00 PM - 4:00 PM)</option>
+                <option value="Tomorrow Morning (Fresh 7:00 AM - 9:00 AM)">Tomorrow Morning (Fresh 7:00 AM - 9:00 AM)</option>
+                <option value="Tomorrow Midday (11:00 AM - 1:00 PM)">Tomorrow Midday (11:00 AM - 1:00 PM)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="order-cust-notes">Special Instructions / Allergies</label>
+              <textarea id="order-cust-notes" rows="3" placeholder="e.g. Please slice bread, leave by front porch, nut allergy..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-whatsapp" id="btn-submit-whatsapp">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.63C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.04 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 15 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67Z"/>
+              </svg>
+              Send Pre-Order via WhatsApp
+            </button>
+          </form>
+        </section>
+
+        <!-- Order Summary Sidebar -->
+        <aside class="summary-card">
+          <h2 class="summary-title">Basket Overview</h2>
+          <div id="order-items-preview">
+            <!-- Populated dynamically -->
+          </div>
+
+          <div style="border-top: 1px solid var(--border-color); margin-top: 16px; padding-top: 14px;">
+            <div class="summary-line">
+              <span>Subtotal</span>
+              <span id="order-subtotal-val">$0.00</span>
+            </div>
+
+            <div class="summary-line discount" id="order-discount-line" style="display: none;">
+              <span>Discount</span>
+              <span id="order-discount-val">-$0.00</span>
+            </div>
+
+            <div class="summary-line">
+              <span>Fulfillment</span>
+              <span id="order-fulfillment-val">FREE</span>
+            </div>
+
+            <div class="summary-total">
+              <span>Total Payable</span>
+              <span id="order-total-val">$0.00</span>
+            </div>
+          </div>
+
+          <div style="margin-top: 18px; padding: 12px; background: #faf4ef; border-radius: var(--radius-sm); font-size: 0.85rem; color: var(--text-muted);">
+            ℹ️ Your order will be formatted and forwarded to our bakery kitchen via WhatsApp for rapid confirmation.
+          </div>
+        </aside>
+      </div>
+    </main>
+  </section>
+
+  <!-- Site Footer -->
+  <!-- ==================== 5. TEAM MEMBERS VIEW ==================== -->
+  <section class="page-view" id="view-team">
+    <div class="team-hero">
+      <div class="container">
+        <span class="team-tag">Assignment Group</span>
+        <h1>Team Members</h1>
+        <p class="team-name" style="font-size:1rem;font-weight:600;color:var(--text-muted);">ឈ្មោះក្រុម · 5 members</p>
+      </div>
+    </div>
+    <main class="container">
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-avatar">គ</div>
+          <div class="team-name">គឹម​ អ៊ីសៀង</div>
+          <div class="team-role">Member 1</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">អ</div>
+          <div class="team-name">អេងស៊ី សាឡៃដួងកែវ</div>
+          <div class="team-role">Member 2</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">ផ</div>
+          <div class="team-name">ផៃ តុលា</div>
+          <div class="team-role">Member 3</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">ឡ</div>
+          <div class="team-name">ឡេង មុនិរាជ</div>
+          <div class="team-role">Member 4</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">ភ</div>
+          <div class="team-name">ភឿន សុផក</div>
+          <div class="team-role">Member 5</div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <h3>Golden Crust Bakery</h3>
+          <p>Artisanal bakery and stone-mill kitchen crafting wild sourdoughs, flaky butter pastries, and celebration cakes fresh every morning.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Bakery Hours</h4>
+          <ul>
+            <li>Mon - Fri: 6:30 AM - 5:00 PM</li>
+            <li>Saturday: 7:00 AM - 4:00 PM</li>
+            <li>Sunday: 7:30 AM - 2:00 PM</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Visit & Contact</h4>
+          <ul>
+            <li>📍 142 Artisan Lane, Suite 4</li>
+            <li>📞 (555) 349-2849</li>
+            <li>💬 WhatsApp Orders Supported</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Golden Crust Bakery. All rights reserved. Created for educational web project.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Internal JavaScript -->
+  <script>
+    // --- Product Catalog Database ---
+    const PRODUCTS = [
+      {
+        id: 1,
+        title: "Country Sourdough",
+        category: "bread",
+        price: 7.50,
+        originalPrice: null,
+        badge: "Organic 24h",
+        badgeClass: "",
+        desc: "Crisp caramelized crust with an airy, moist interior. Naturally fermented for 24 hours.",
+        image: "https://images.unsplash.com/photo-1589367920969-ab8e050bbb04?auto=format&fit=crop&w=600&q=80",
+        featured: true
+      },
+      {
+        id: 2,
+        title: "French Baguettes (Pair)",
+        category: "bread",
+        price: 5.50,
+        originalPrice: null,
+        badge: "Daily Classic",
+        badgeClass: "",
+        desc: "Classic Parisian crispy crust baguettes, stone-baked with a delicate sourdough aroma.",
+        image: "https://images.unsplash.com/photo-1549931319-a545dcf3bc73?auto=format&fit=crop&w=600&q=80",
+        featured: false
+      },
+      {
+        id: 3,
+        title: "Multi-Seed Rye Loaf",
+        category: "bread",
+        price: 8.25,
+        originalPrice: null,
+        badge: "Whole Grain",
+        badgeClass: "",
+        desc: "Dense hearty rye packed with pumpkin, sunflower, sesame, and golden flax seeds.",
+        image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80",
+        featured: false
+      },
+      {
+        id: 4,
+        title: "Almond Croissant",
+        category: "pastry",
+        price: 4.75,
+        originalPrice: null,
+        badge: "Bestseller",
+        badgeClass: "",
+        desc: "Twice-baked butter croissant loaded with rich vanilla-almond frangipane cream.",
+        image: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80",
+        featured: true
+      },
+      {
+        id: 5,
+        title: "Cardamom Morning Bun",
+        category: "pastry",
+        price: 4.25,
+        originalPrice: null,
+        badge: "Signature",
+        badgeClass: "",
+        desc: "Brioche dough laminated with French butter, freshly cracked cardamom, and raw sugar.",
+        image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80",
+        featured: true
+      },
+      {
+        id: 6,
+        title: "Pain au Chocolat",
+        category: "pastry",
+        price: 4.50,
+        originalPrice: null,
+        badge: "Valrhona",
+        badgeClass: "",
+        desc: "Flaky laminated butter pastry filled with two batons of Belgian semi-sweet dark chocolate.",
+        image: "https://images.unsplash.com/photo-1530610476181-d83430b64dcd?auto=format&fit=crop&w=600&q=80",
+        featured: false
+      },
+      {
+        id: 7,
+        title: "Fresh Berry Tart",
+        category: "treats",
+        price: 5.10,
+        originalPrice: 6.00,
+        badge: "Special 15% Off",
+        badgeClass: "badge-sale",
+        desc: "Sweet butter sablé shell filled with mascarpone pastry cream and glazed ripe berries.",
+        image: "https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=600&q=80",
+        featured: true
+      },
+      {
+        id: 8,
+        title: "Dark Choc Brownie",
+        category: "treats",
+        price: 5.00,
+        originalPrice: null,
+        badge: "Gluten-Free",
+        badgeClass: "",
+        desc: "Fudgy 70% dark Valrhona chocolate square finished with flakes of smoked Maldon sea salt.",
+        image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=80",
+        featured: false
+      },
+      {
+        id: 9,
+        title: "Basque Cheesecake",
+        category: "treats",
+        price: 6.50,
+        originalPrice: null,
+        badge: "Creamy",
+        badgeClass: "",
+        desc: "Caramelized top with a velvety, melt-in-your-mouth custardy cream cheese center.",
+        image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=600&q=80",
+        featured: false
+      },
+      {
+        id: 10,
+        title: "Ethiopian Cold Brew",
+        category: "beverage",
+        price: 4.75,
+        originalPrice: null,
+        badge: "Single Origin",
+        badgeClass: "",
+        desc: "Steeped cold for 18 hours with notes of jasmine, peach, and stone fruit sweetness.",
+        image: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=600&q=80",
+        featured: false
+      },
+      {
+        id: 11,
+        title: "Vanilla Oat Latte",
+        category: "beverage",
+        price: 5.25,
+        originalPrice: null,
+        badge: "Barista Special",
+        badgeClass: "",
+        desc: "Double espresso shot, steamed oat milk, and real Madagascar vanilla bean syrup.",
+        image: "https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=600&q=80",
+        featured: false
+      },
+      {
+        id: 12,
+        title: "Baker's Pastry Box",
+        category: "pastry",
+        price: 26.00,
+        originalPrice: 31.00,
+        badge: "Save $5",
+        badgeClass: "badge-special",
+        desc: "Assorted morning box of 4 croissants, 2 morning buns, 2 chocolate brioches, and cookies.",
+        image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80",
+        featured: false
+      }
+    ];
+
+    // --- State Management ---
+    let cart = JSON.parse(localStorage.getItem('bakery_cart') || '[]');
+    let currentPromo = localStorage.getItem('bakery_promo') || null;
+    let fulfillmentMethod = 'pickup';
+
+    const PROMOS = {
+      'CRUST15': { type: 'percent', val: 15, label: '15% Off', min: 20 },
+      'WELCOME10': { type: 'percent', val: 10, label: '10% Off', min: 0 }
+    };
+
+    function saveCartState() {
+      localStorage.setItem('bakery_cart', JSON.stringify(cart));
+      if (currentPromo) {
+        localStorage.setItem('bakery_promo', currentPromo);
+      } else {
+        localStorage.removeItem('bakery_promo');
+      }
+      updateBadge();
+    }
+
+    function updateBadge() {
+      const count = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('header-badge-count').textContent = count;
+    }
+
+    // --- Navigation System ---
+    function navigateTo(pageId) {
+      document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-link, .btn-nav-team').forEach(btn => btn.classList.remove('active'));
+
+      const target = document.getElementById('view-' + pageId);
+      if (target) {
+        target.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      const navBtn = document.getElementById('nav-' + pageId);
+      if (navBtn) navBtn.classList.add('active');
+
+      if (pageId === 'cart') renderCartView();
+      if (pageId === 'order') renderOrderView();
+    }
+
+    // --- Cart Actions ---
+    function addItemToCart(title, price, image) {
+      const existing = cart.find(i => i.title === title);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ title, price: parseFloat(price), image, qty: 1 });
+      }
+      saveCartState();
+      showToast(`Added 1x ${title} to basket!`);
+      if (document.getElementById('view-cart').classList.contains('active')) renderCartView();
+      if (document.getElementById('view-order').classList.contains('active')) renderOrderView();
+    }
+
+    function changeQuantity(title, delta) {
+      const item = cart.find(i => i.title === title);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.title !== title);
+      }
+      saveCartState();
+      renderCartView();
+      renderOrderView();
+    }
+
+    function removeItem(title) {
+      cart = cart.filter(i => i.title !== title);
+      saveCartState();
+      showToast(`Removed ${title} from basket`);
+      renderCartView();
+      renderOrderView();
+    }
+
+    function getTotals() {
+      const subtotal = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+      let discount = 0;
+      let promoInfo = null;
+
+      if (currentPromo && PROMOS[currentPromo]) {
+        const rule = PROMOS[currentPromo];
+        if (subtotal >= rule.min) {
+          discount = (subtotal * rule.val) / 100;
+          promoInfo = { code: currentPromo, ...rule };
+        }
+      }
+
+      const deliveryFee = fulfillmentMethod === 'delivery' ? 4.50 : 0.00;
+      const total = Math.max(0, subtotal - discount + deliveryFee);
+
+      return { subtotal, discount, deliveryFee, total, promoInfo };
+    }
+
+    function quickApplyPromo(code) {
+      currentPromo = code;
+      saveCartState();
+      showToast(`Promo ${code} applied!`);
+      if (document.getElementById('view-cart').classList.contains('active')) renderCartView();
+      if (document.getElementById('view-order').classList.contains('active')) renderOrderView();
+    }
+
+    function submitPromoCode(e) {
+      e.preventDefault();
+      const input = document.getElementById('promo-code-input');
+      const code = input.value.trim().toUpperCase();
+      if (PROMOS[code]) {
+        currentPromo = code;
+        saveCartState();
+        showToast(`Promo ${code} applied successfully!`);
+        input.value = '';
+        renderCartView();
+      } else {
+        alert(`Coupon code "${code}" is not valid. Try CRUST15 or WELCOME10`);
+      }
+    }
+
+    // --- Render Views ---
+    function renderProductCard(p) {
+      return `
+        <div class="item-card" data-category="${p.category}">
+          <div class="item-img-wrap">
+            <span class="item-badge ${p.badgeClass}">${p.badge}</span>
+            <img src="${p.image}" alt="${p.title}" />
+          </div>
+          <div class="card-body">
+            <h3 class="item-title">${p.title}</h3>
+            <p class="item-desc">${p.desc}</p>
+            <div class="card-footer">
+              <div class="price-wrap">
+                <span class="item-price">$${p.price.toFixed(2)}</span>
+                ${p.originalPrice ? `<span class="original-price">$${p.originalPrice.toFixed(2)}</span>` : ''}
+              </div>
+              <button class="btn-add" onclick="addItemToCart('${p.title}', ${p.price}, '${p.image}')">+ Add</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderGrids() {
+      // Home featured
+      const featured = PRODUCTS.filter(p => p.featured);
+      document.getElementById('home-featured-grid').innerHTML = featured.map(renderProductCard).join('');
+
+      // Full Menu
+      document.getElementById('full-menu-grid').innerHTML = PRODUCTS.map(renderProductCard).join('');
+    }
+
+    function filterMenuCategory(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const cards = document.querySelectorAll('#full-menu-grid .item-card');
+      cards.forEach(card => {
+        if (cat === 'all' || card.dataset.category === cat) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function renderCartView() {
+      const container = document.getElementById('cart-items-list');
+      const summaryBox = document.getElementById('cart-summary-box');
+      const { subtotal, discount, total, promoInfo } = getTotals();
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div style="text-align: center; padding: 48px 16px;">
+            <h3 style="font-size: 1.3rem; margin-bottom: 8px;">Your basket is empty</h3>
+            <p style="color: var(--text-muted); margin-bottom: 24px;">Discover our artisan breads and freshly baked pastries!</p>
+            <button class="btn-primary" onclick="navigateTo('menu')">Browse Full Menu</button>
+          </div>
+        `;
+        summaryBox.style.display = 'none';
+        return;
+      }
+
+      summaryBox.style.display = 'block';
+
+      container.innerHTML = cart.map(item => `
+        <div class="cart-item-row">
+          <div class="cart-item-info">
+            <img src="${item.image}" alt="${item.title}" class="cart-item-img" />
+            <div class="cart-item-details">
+              <h4>${item.title}</h4>
+              <span class="unit-price">$${item.price.toFixed(2)} each</span>
+            </div>
+          </div>
+          <div class="quantity-controls">
+            <button class="qty-btn" onclick="changeQuantity('${item.title}', -1)">-</button>
+            <span class="qty-display">${item.qty}</span>
+            <button class="qty-btn" onclick="changeQuantity('${item.title}', 1)">+</button>
+          </div>
+          <div class="item-subtotal">$${(item.price * item.qty).toFixed(2)}</div>
+          <button class="btn-remove" title="Remove" onclick="removeItem('${item.title}')">&times;</button>
+        </div>
+      `).join('');
+
+      document.getElementById('cart-subtotal-val').textContent = `$${subtotal.toFixed(2)}`;
+      
+      const discountLine = document.getElementById('cart-discount-line');
+      if (discount > 0) {
+        discountLine.style.display = 'flex';
+        document.getElementById('cart-discount-val').textContent = `-$${discount.toFixed(2)} (${promoInfo.code})`;
+      } else {
+        discountLine.style.display = 'none';
+      }
+
+      document.getElementById('cart-total-val').textContent = `$${total.toFixed(2)}`;
+    }
+
+    function toggleFulfillment(type) {
+      fulfillmentMethod = type;
+      document.getElementById('btn-fulfill-pickup').classList.toggle('active', type === 'pickup');
+      document.getElementById('btn-fulfill-delivery').classList.toggle('active', type === 'delivery');
+      
+      const addrRow = document.getElementById('delivery-address-row');
+      addrRow.style.display = type === 'delivery' ? 'block' : 'none';
+      document.getElementById('order-cust-address').required = (type === 'delivery');
+
+      renderOrderView();
+    }
+
+    function renderOrderView() {
+      const preview = document.getElementById('order-items-preview');
+      const { subtotal, discount, deliveryFee, total } = getTotals();
+
+      if (cart.length === 0) {
+        preview.innerHTML = `<p style="color: var(--text-muted); font-size: 0.9rem;">Your basket is empty. Please add items first.</p>`;
+        document.getElementById('btn-submit-whatsapp').disabled = true;
+      } else {
+        document.getElementById('btn-submit-whatsapp').disabled = false;
+        preview.innerHTML = cart.map(item => `
+          <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.9rem;">
+            <span>${item.title} × ${item.qty}</span>
+            <strong>$${(item.price * item.qty).toFixed(2)}</strong>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('order-subtotal-val').textContent = `$${subtotal.toFixed(2)}`;
+
+      const discountLine = document.getElementById('order-discount-line');
+      if (discount > 0) {
+        discountLine.style.display = 'flex';
+        document.getElementById('order-discount-val').textContent = `-$${discount.toFixed(2)}`;
+      } else {
+        discountLine.style.display = 'none';
+      }
+
+      document.getElementById('order-fulfillment-val').textContent = deliveryFee > 0 ? `$${deliveryFee.toFixed(2)}` : 'FREE';
+      document.getElementById('order-total-val').textContent = `$${total.toFixed(2)}`;
+    }
+
+    function submitFinalOrder(e) {
+      e.preventDefault();
+      if (cart.length === 0) {
+        alert("Please add items to your basket before pre-ordering.");
+        return;
+      }
+
+      const name = document.getElementById('order-cust-name').value;
+      const phone = document.getElementById('order-cust-phone').value;
+      const slot = document.getElementById('order-time-slot').value;
+      const notes = document.getElementById('order-cust-notes').value || 'None';
+      const address = fulfillmentMethod === 'delivery' 
+        ? document.getElementById('order-cust-address').value 
+        : 'In-Store Pickup (Golden Crust Bakery Counter)';
+
+      const { total, discount } = getTotals();
+
+      const itemsList = cart.map(i => `- ${i.title} (x${i.qty}) = $${(i.price * i.qty).toFixed(2)}`).join('%0A');
+      const discountMsg = discount > 0 ? `%0A*Discount Applied:* -$${discount.toFixed(2)}` : '';
+
+      const text = `*GOLDEN CRUST BAKERY - PRE-ORDER*%0A%0A` +
+        `*Customer Name:* ${encodeURIComponent(name)}%0A` +
+        `*Contact Phone:* ${encodeURIComponent(phone)}%0A` +
+        `*Fulfillment:* ${fulfillmentMethod.toUpperCase()}%0A` +
+        `*Address/Location:* ${encodeURIComponent(address)}%0A` +
+        `*Time Slot:* ${encodeURIComponent(slot)}%0A%0A` +
+        `*Items Ordered:*%0A${itemsList}%0A` +
+        discountMsg + `%0A` +
+        `*Total Payable:* $${total.toFixed(2)}%0A%0A` +
+        `*Notes/Allergies:* ${encodeURIComponent(notes)}`;
+
+      // WhatsApp target number
+      window.open(`https://wa.me/1234567890?text=${text}`, '_blank');
+
+      alert("Pre-order draft generated and sent to WhatsApp! Thank you.");
+      cart = [];
+      saveCartState();
+      navigateTo('home');
+    }
+
+    function showToast(msg) {
+      let toast = document.getElementById('toast-notice');
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'toast-notice';
+        toast.className = 'toast-notice';
+        document.body.appendChild(toast);
+      }
+      toast.innerHTML = `🥐 ${msg}`;
+      toast.classList.add('show');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.remove('show'), 2400);
+    }
+
+    // Initialize on load
+    document.addEventListener('DOMContentLoaded', () => {
+      renderGrids();
+      updateBadge();
+    });
+  </script>
+</body>
+</html>
